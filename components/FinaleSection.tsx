@@ -3,18 +3,17 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { Sparkles, Heart, Gift, Award, CheckCircle2 } from 'lucide-react';
+import { Sparkles, Heart, Award, X } from 'lucide-react';
 import { ANNIVERSARY_CONFIG } from '@/data/memories';
+import LoveAlert from '@/components/LoveAlert';
 
 export default function FinaleSection() {
   const [redeemed, setRedeemed] = useState(false);
+  const [showLoveAlert, setShowLoveAlert] = useState(false);
 
   const triggerConfetti = () => {
-    // Fire confetti in gold and rose colors
     const count = 200;
-    const defaults = {
-      origin: { y: 0.7 }
-    };
+    const defaults = { origin: { y: 0.7 } };
 
     function fire(particleRatio: number, opts: confetti.Options) {
       confetti({
@@ -25,32 +24,20 @@ export default function FinaleSection() {
       });
     }
 
-    fire(0.25, {
-      spread: 26,
-      startVelocity: 55,
-    });
-    fire(0.2, {
-      spread: 60,
-    });
-    fire(0.35, {
-      spread: 100,
-      decay: 0.91,
-      scalar: 0.8
-    });
-    fire(0.1, {
-      spread: 120,
-      startVelocity: 25,
-      decay: 0.92,
-      scalar: 1.2
-    });
-    fire(0.1, {
-      spread: 120,
-      startVelocity: 45,
-    });
+    fire(0.25, { spread: 26, startVelocity: 55 });
+    fire(0.2, { spread: 60 });
+    fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+    fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+    fire(0.1, { spread: 120, startVelocity: 45 });
   };
 
   const handleCelebrate = () => {
     setRedeemed(true);
+    triggerConfetti();
+  };
+
+  const handleLoveClick = () => {
+    setShowLoveAlert(true);
     triggerConfetti();
   };
 
@@ -122,7 +109,7 @@ export default function FinaleSection() {
         <motion.button
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
-          onClick={() => window.alert("I love you to the moon and back! ✨")}
+          onClick={handleLoveClick}
           className={`w-full py-3.5 px-6 rounded-2xl font-medium shadow-lg flex items-center justify-center space-x-2 text-sm transition-all ${
             redeemed
               ? 'bg-emerald-600 text-white shadow-emerald-600/30'
@@ -139,6 +126,11 @@ export default function FinaleSection() {
         <p>Created with all my love for our 2-Year Anniversary.</p>
         <p className="text-xs font-sans text-stone-400 mt-1">Here is to many more chapters together.</p>
       </div>
+
+      <LoveAlert
+        isOpen={showLoveAlert}
+        onClose={() => setShowLoveAlert(false)}
+      />
     </section>
   );
 }

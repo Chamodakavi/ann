@@ -70,7 +70,7 @@ export const ANNIVERSARY_CONFIG = {
       location: "Special Place",
       description: "I was nervous. You were perfect.",
       memoryNote: "The memory of our first date still makes me smile...",
-      image: "/images/2.jpg",
+      image: "/images/2.webp",
       alignment: "right",
     },
     {
@@ -80,7 +80,7 @@ export const ANNIVERSARY_CONFIG = {
       location: "Special Place",
       description: "Getting lost with you was the best part.",
       memoryNote: "We took a wrong turn and found the most beautiful view...",
-      image: "/images/3.jpg",
+      image: "/images/3.webp",
       alignment: "left",
     },
     {
@@ -90,7 +90,7 @@ export const ANNIVERSARY_CONFIG = {
       location: "Anniversary Dinner",
       description: "A whole year of laughter and inside jokes.",
       memoryNote: "Celebrating our first year felt like a dream come true...",
-      image: "/images/4.jpg",
+      image: "/images/4.webp",
       alignment: "right",
     },
     {
@@ -100,7 +100,7 @@ export const ANNIVERSARY_CONFIG = {
       location: "Somewhere we couldn't stop laughing",
       description: "The one we still bring up every time.",
       memoryNote: "We laughed until we cried and couldn't breathe...",
-      image: "/images/5.jpg",
+      image: "/images/5.webp",
       alignment: "left",
     },
     {
@@ -110,7 +110,7 @@ export const ANNIVERSARY_CONFIG = {
       location: "Right Here, Right Now",
       description: "I still fall for you a little more every day.",
       memoryNote: "Two years later and every day still feels like the first...",
-      image: "/images/6.jpg",
+      image: "/images/6.webp",
       alignment: "right",
     },
   ] as Milestone[],
