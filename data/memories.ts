@@ -7,7 +7,7 @@ export interface Milestone {
   memoryNote?: string;
   image: string;
   voiceClip?: string;
-  alignment: 'left' | 'right';
+  alignment: "left" | "right";
   songCue?: string;
 }
 
@@ -24,8 +24,8 @@ export const ANNIVERSARY_CONFIG = {
 
   passcode: {
     enabled: false,
-    code: "0512",
-    hint: "The day we started"
+    code: "0612",
+    hint: "The day we started",
   },
 
   loveLetter: {
@@ -33,9 +33,9 @@ export const ANNIVERSARY_CONFIG = {
     paragraphs: [
       "Two years ago, our road began, and every single mile with you has been my favorite adventure.",
       "From our quiet late-night talks to our biggest laughs, thank you for being my home and my best friend.",
-      "Happy 2nd Anniversary, my love. Here is to forever."
+      "Happy 2nd Anniversary, my love. Here is to forever.",
     ],
-    signOff: "Forever yours,"
+    signOff: "Forever yours,",
   },
 
   reasons: [
@@ -48,7 +48,7 @@ export const ANNIVERSARY_CONFIG = {
     "The little surprises you leave for me to find.",
     "How you always know exactly what I need to hear.",
     "Your laugh is the best sound in the world.",
-    "You make me want to be a better person every day."
+    "You make me want to be a better person every day.",
   ],
 
   milestones: [
@@ -57,10 +57,11 @@ export const ANNIVERSARY_CONFIG = {
       date: "Day 01 • Where It Began",
       title: "The First Hello",
       location: "Where we met",
-      description: "I still remember the exact moment I saw you. Everything changed from that day forward.",
+      description:
+        "I still remember the exact moment I saw you. Everything changed from that day forward.",
       memoryNote: "Write the full story of that day here...",
-      image: "/images/milestone-1.jpg",
-      alignment: "left"
+      image: "/images/1.webp",
+      alignment: "left",
     },
     {
       id: "m2",
@@ -69,8 +70,8 @@ export const ANNIVERSARY_CONFIG = {
       location: "Special Place",
       description: "I was nervous. You were perfect.",
       memoryNote: "The memory of our first date still makes me smile...",
-      image: "/images/milestone-2.jpg",
-      alignment: "right"
+      image: "/images/2.jpg",
+      alignment: "right",
     },
     {
       id: "m3",
@@ -79,8 +80,8 @@ export const ANNIVERSARY_CONFIG = {
       location: "Special Place",
       description: "Getting lost with you was the best part.",
       memoryNote: "We took a wrong turn and found the most beautiful view...",
-      image: "/images/milestone-3.jpg",
-      alignment: "left"
+      image: "/images/3.jpg",
+      alignment: "left",
     },
     {
       id: "m4",
@@ -89,8 +90,8 @@ export const ANNIVERSARY_CONFIG = {
       location: "Anniversary Dinner",
       description: "A whole year of laughter and inside jokes.",
       memoryNote: "Celebrating our first year felt like a dream come true...",
-      image: "/images/milestone-4.jpg",
-      alignment: "right"
+      image: "/images/4.jpg",
+      alignment: "right",
     },
     {
       id: "m5",
@@ -99,8 +100,8 @@ export const ANNIVERSARY_CONFIG = {
       location: "Somewhere we couldn't stop laughing",
       description: "The one we still bring up every time.",
       memoryNote: "We laughed until we cried and couldn't breathe...",
-      image: "/images/milestone-5.jpg",
-      alignment: "left"
+      image: "/images/5.jpg",
+      alignment: "left",
     },
     {
       id: "m6",
@@ -109,20 +110,20 @@ export const ANNIVERSARY_CONFIG = {
       location: "Right Here, Right Now",
       description: "I still fall for you a little more every day.",
       memoryNote: "Two years later and every day still feels like the first...",
-      image: "/images/milestone-6.jpg",
-      alignment: "right"
-    }
+      image: "/images/6.jpg",
+      alignment: "right",
+    },
   ] as Milestone[],
 
   gallery: [
-    "/images/gallery-1.jpg",
-    "/images/gallery-2.jpg",
-    "/images/gallery-3.jpg",
-    "/images/gallery-4.jpg",
-    "/images/gallery-5.jpg",
-    "/images/gallery-6.jpg",
-    "/images/gallery-7.jpg",
-    "/images/gallery-8.jpg"
+    "/images/c1.jpg",
+    "/images/c2.jpg",
+    "/images/c3.jpg",
+    "/images/c4.jpg",
+    "/images/c5.jpg",
+    "/images/c6.jpg",
+    "/images/c7.jpg",
+    "/images/c8.jpg",
   ],
 
   finale: {
@@ -133,8 +134,8 @@ export const ANNIVERSARY_CONFIG = {
       "Cook a new recipe together",
       "Watch a sunrise",
       "Learn something new together",
-      "Have a picnic in a new park"
+      "Have a picnic in a new park",
     ],
-    videoSrc: "/video/surprise-clip.mp4"
-  }
+    videoSrc: "/video/surprise-clip.mp4",
+  },
 };
