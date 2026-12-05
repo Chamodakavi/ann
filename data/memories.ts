@@ -60,7 +60,7 @@ export const ANNIVERSARY_CONFIG = {
       description:
         "I still remember the exact moment I saw you. Everything changed from that day forward.",
       memoryNote: "Write the full story of that day here...",
-      image: "/images/1.webp",
+      image: "/images/1.jpg",
       alignment: "left",
     },
     {
@@ -116,14 +116,12 @@ export const ANNIVERSARY_CONFIG = {
   ] as Milestone[],
 
   gallery: [
-    "/images/c1.jpg",
-    "/images/c2.jpg",
-    "/images/c3.jpg",
-    "/images/c4.jpg",
-    "/images/c5.jpg",
-    "/images/c6.jpg",
-    "/images/c7.jpg",
-    "/images/c8.jpg",
+    "/images/1.webp",
+    "/images/2.webp",
+    "/images/3.webp",
+    "/images/4.webp",
+    "/images/5.webp",
+    "/images/6.webp",
   ],
 
   finale: {

@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, Headphones, Sparkles, VolumeX, Music } from 'lucide-react';
-import { ANNIVERSARY_CONFIG } from '@/data/memories';
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Heart, Headphones, Sparkles, VolumeX, Music } from "lucide-react";
+import { ANNIVERSARY_CONFIG } from "@/data/memories";
 
 interface WelcomeGateProps {
   onStart: (skipAudio?: boolean) => void;
@@ -23,8 +23,8 @@ export default function WelcomeGate({ onStart }: WelcomeGateProps) {
 
   useEffect(() => {
     try {
-      const hasStarted = sessionStorage.getItem('anniversary-started');
-      if (hasStarted === 'true') {
+      const hasStarted = sessionStorage.getItem("anniversary-started");
+      if (hasStarted === "true") {
         setIsExiting(true);
         setTimeout(() => onStart(true), 100);
       }
@@ -36,13 +36,13 @@ export default function WelcomeGate({ onStart }: WelcomeGateProps) {
   const handleBegin = (skipAudio = false) => {
     setIsExiting(true);
     try {
-      sessionStorage.setItem('anniversary-started', 'true');
+      sessionStorage.setItem("anniversary-started", "true");
     } catch (e) {}
-    
-    if (typeof navigator !== 'undefined' && navigator.vibrate) {
+
+    if (typeof navigator !== "undefined" && navigator.vibrate) {
       navigator.vibrate(30);
     }
-    
+
     setTimeout(() => {
       onStart(skipAudio);
     }, 800);
@@ -72,11 +72,11 @@ export default function WelcomeGate({ onStart }: WelcomeGateProps) {
             <div className="relative w-28 h-28 mb-6 rounded-full p-1 bg-gradient-to-tr from-amber-400 via-rose-500 to-amber-200 shadow-lg mx-auto">
               <div className="w-full h-full rounded-full overflow-hidden bg-rose-100 flex items-center justify-center relative">
                 <img
-                  src={ANNIVERSARY_CONFIG.heroImage}
+                  src="/images/main.jpg"
                   alt={ANNIVERSARY_CONFIG.coupleNames}
                   className="w-full h-full object-cover"
                   onError={(e) => {
-                    (e.target as HTMLElement).style.display = 'none';
+                    (e.target as HTMLElement).style.display = "none";
                   }}
                 />
                 <div className="absolute inset-0 flex items-center justify-center bg-rose-50/80 -z-10">
