@@ -7,7 +7,7 @@ import { ANNIVERSARY_CONFIG } from '@/data/memories';
 import MilestoneCard from '@/components/MilestoneCard';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
-export default function WindingRoad() {
+export default function WindingRoad({ onLightboxOpen }: { onLightboxOpen?: (milestone: typeof ANNIVERSARY_CONFIG.milestones[0]) => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const reducedMotion = useReducedMotion();

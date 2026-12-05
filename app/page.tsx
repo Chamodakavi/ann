@@ -1,68 +1,123 @@
-import Image from "next/image";
+'use client';
+
+import React, { useState, useRef, useEffect } from 'react';
+import WelcomeGate from '@/components/WelcomeGate';
+import MusicController from '@/components/MusicController';
+import HeroSection from '@/components/HeroHeader';
+import WindingRoad from '@/components/WindingRoad';
+import Lightbox from '@/components/Lightbox';
+import LoveLetterModal from '@/components/LoveLetterModal';
+import FinaleSection from '@/components/FinaleSection';
+import { ANNIVERSARY_CONFIG } from '@/data/memories';
 
 export default function Home() {
+  const [hasStarted, setHasStarted] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxMilestone, setLightboxMilestone] = useState<typeof ANNIVERSARY_CONFIG.milestones[0] | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const voiceNoteRef = useRef<HTMLAudioElement | null>(null);
+
+  // Handle welcome gate start
+  const handleStart = (skipAudio = false) => {
+    setHasStarted(true);
+    if (!skipAudio && audioRef.current) {
+      audioRef.current.play().then(() => {
+        setIsPlaying(true);
+      }).catch((err) => {
+        console.log("Audio play prevented or missing file:", err);
+      });
+    }
+  };
+
+  const togglePlay = () => {
+    if (!audioRef.current) return;
+
+    if (isPlaying) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      audioRef.current.play().then(() => {
+        setIsPlaying(true);
+      }).catch((err) => {
+        console.log("Audio play error:", err);
+      });
+    }
+  };
+
+  // Handle voice note playback (for love letter)
+  const playVoiceNote = () => {
+    if (voiceNoteRef.current) {
+      voiceNoteRef.current.play().catch((err) => {
+        console.log("Voice note play error:", err);
+      });
+    }
+  };
+
+  // Open lightbox
+  const openLightbox = (milestone: typeof ANNIVERSARY_CONFIG.milestones[0]) => {
+    setLightboxMilestone(milestone);
+    setLightboxOpen(true);
+  };
+
+  // Close lightbox
+  const closeLightbox = () => {
+    setLightboxOpen(false);
+    setLightboxMilestone(null);
+  };
+
+  // Determine if passcode gate should show
+  // const showPasscode = ANNIVERSARY_CONFIG.passcode.enabled && !hasStarted;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="relative min-h-screen bg-[#FFF9F5] text-[#292524] overflow-x-hidden font-sans">
+      {/* Hidden audio tag for background music */}
+      <audio
+        ref={audioRef}
+        src={ANNIVERSARY_CONFIG.audioSrc}
+        loop
+        preload="auto"
+      />
+
+      {/* Voice note audio for love letter */}
+      {ANNIVERSARY_CONFIG.voiceNoteSrc && (
+        <audio ref={voiceNoteRef} src={ANNIVERSARY_CONFIG.voiceNoteSrc} preload="auto" />
+      )}
+
+      {/* Desktop blurred backdrop container */}
+      <div className="fixed inset-0 bg-[#FCEEE9]/60 pointer-events-none hidden md:block backdrop-blur-3xl -z-10" />
+
+      {/* Welcome Gate Overlay */}
+      {!hasStarted && <WelcomeGate onStart={handleStart} />}
+
+      {/* Main Mobile App Container (Max 480px centered on Desktop) */}
+      <main className="relative w-full max-w-[480px] min-h-screen mx-auto bg-[#FFF9F5] shadow-[0_0_50px_rgba(225,29,72,0.06)] border-x border-rose-100/60 pb-16">
+        {/* Floating Vinyl Music Controller */}
+        <MusicController
+          isPlaying={isPlaying}
+          onTogglePlay={togglePlay}
+          audioRef={audioRef}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        {/* Phase 3: Hero Section & Live Relationship Counter */}
+        <HeroSection />
+
+        {/* Phase 4: Scroll-Linked Winding Road & Milestones */}
+        <WindingRoad />
+
+        {/* Phase 5: Interactive Wax-Sealed Love Letter */}
+        <LoveLetterModal />
+
+        {/* Phase 6: Finale & Surprise Celebration */}
+        <FinaleSection />
+
+        {/* Lightbox Modal */}
+        <Lightbox
+          isOpen={lightboxOpen}
+          onClose={() => setLightboxOpen(false)}
+          milestone={lightboxMilestone}
+          allMilestones={ANNIVERSARY_CONFIG.milestones}
+        />
       </main>
     </div>
   );
