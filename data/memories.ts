@@ -14,7 +14,7 @@ export interface Milestone {
 export const ANNIVERSARY_CONFIG = {
   coupleNames: "Me & You",
   herName: "Her Name",
-  startDate: "2024-12-05T00:00:00",
+  startDate: "2024-12-06T00:00:00",
   songTitle: "Our Favorite Song",
   audioSrc: "/audio/bg-music.mp3",
   voiceNoteSrc: "/audio/voice-note.mp3",

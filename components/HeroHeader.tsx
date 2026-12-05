@@ -1,18 +1,27 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { ChevronDown, Heart, Sparkles, Sunrise, Clock } from 'lucide-react';
-import { ANNIVERSARY_CONFIG } from '@/data/memories';
+import React, { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { ChevronDown, Heart, Sparkles, Sunrise, Clock } from "lucide-react";
+import { ANNIVERSARY_CONFIG } from "@/data/memories";
 
 export default function HeroSection() {
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
   const [mounted, setMounted] = useState(false);
-  const [secondaryStats, setSecondaryStats] = useState({ weeks: 0, totalHours: 0, sunrises: 0 });
+  const [secondaryStats, setSecondaryStats] = useState({
+    weeks: 0,
+    totalHours: 0,
+    sunrises: 0,
+  });
 
   useEffect(() => {
     setMounted(true);
-    
+
     const calculateTime = () => {
       const start = new Date(ANNIVERSARY_CONFIG.startDate).getTime();
       const now = new Date().getTime();
@@ -24,7 +33,7 @@ export default function HeroSection() {
       const seconds = Math.floor((difference / 1000) % 60);
 
       setTimeLeft({ days, hours, minutes, seconds });
-      
+
       const weeks = Math.floor(days / 7);
       const totalHours = Math.floor(difference / (1000 * 60 * 60));
       const sunrises = days;
@@ -49,10 +58,12 @@ export default function HeroSection() {
           <div className="relative w-36 h-36 mb-6 rounded-full p-1.5 bg-gradient-to-tr from-amber-400 via-rose-500 to-amber-200 shadow-[0_10px_30px_rgba(225,29,72,0.2)]">
             <div className="w-full h-full rounded-full overflow-hidden bg-rose-50 relative flex items-center justify-center">
               <img
-                src={ANNIVERSARY_CONFIG.heroImage}
+                src="/images/main.jpg"
                 alt={ANNIVERSARY_CONFIG.coupleNames}
                 className="w-full h-full object-cover"
-                onError={(e) => { (e.target as HTMLElement).style.display = 'none'; }}
+                onError={(e) => {
+                  (e.target as HTMLElement).style.display = "none";
+                }}
               />
               <div className="absolute inset-0 flex items-center justify-center bg-rose-50/90 -z-10">
                 <Sparkles className="w-12 h-12 text-rose-500 animate-pulse" />
@@ -77,10 +88,38 @@ export default function HeroSection() {
             Every second with you is a gift written in the stars.
           </p>
           <div className="grid grid-cols-4 gap-2 w-full max-w-xs p-3.5 rounded-2xl glass border border-white/60 shadow-[0_8px_30px_rgb(225,29,72,0.06)]">
-            <div className="flex flex-col items-center"><span className="text-xl font-serif font-bold text-rose-600">—</span><span className="text-[10px] uppercase tracking-wider text-stone-500">Days</span></div>
-            <div className="flex flex-col items-center border-l border-stone-200"><span className="text-xl font-serif font-bold text-stone-800">—</span><span className="text-[10px] uppercase tracking-wider text-stone-500">Hours</span></div>
-            <div className="flex flex-col items-center border-l border-stone-200"><span className="text-xl font-serif font-bold text-stone-800">—</span><span className="text-[10px] uppercase tracking-wider text-stone-500">Mins</span></div>
-            <div className="flex flex-col items-center border-l border-stone-200"><span className="text-xl font-serif font-bold text-stone-800">—</span><span className="text-[10px] uppercase tracking-wider text-stone-500">Secs</span></div>
+            <div className="flex flex-col items-center">
+              <span className="text-xl font-serif font-bold text-rose-600">
+                —
+              </span>
+              <span className="text-[10px] uppercase tracking-wider text-stone-500">
+                Days
+              </span>
+            </div>
+            <div className="flex flex-col items-center border-l border-stone-200">
+              <span className="text-xl font-serif font-bold text-stone-800">
+                —
+              </span>
+              <span className="text-[10px] uppercase tracking-wider text-stone-500">
+                Hours
+              </span>
+            </div>
+            <div className="flex flex-col items-center border-l border-stone-200">
+              <span className="text-xl font-serif font-bold text-stone-800">
+                —
+              </span>
+              <span className="text-[10px] uppercase tracking-wider text-stone-500">
+                Mins
+              </span>
+            </div>
+            <div className="flex flex-col items-center border-l border-stone-200">
+              <span className="text-xl font-serif font-bold text-stone-800">
+                —
+              </span>
+              <span className="text-[10px] uppercase tracking-wider text-stone-500">
+                Secs
+              </span>
+            </div>
           </div>
         </motion.div>
         <motion.div
@@ -88,7 +127,9 @@ export default function HeroSection() {
           transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
           className="flex flex-col items-center pb-6 text-stone-500"
         >
-          <span className="text-xs font-sans tracking-wide mb-1 text-stone-500">Scroll down to walk our road</span>
+          <span className="text-xs font-sans tracking-wide mb-1 text-stone-500">
+            Scroll down to walk our road
+          </span>
           <ChevronDown className="w-5 h-5 text-rose-500 animate-bounce" />
         </motion.div>
       </section>
@@ -111,11 +152,11 @@ export default function HeroSection() {
         <div className="relative w-36 h-36 mb-6 rounded-full p-1.5 bg-gradient-to-tr from-amber-400 via-rose-500 to-amber-200 shadow-[0_10px_30px_rgba(225,29,72,0.2)]">
           <div className="w-full h-full rounded-full overflow-hidden bg-rose-50 relative flex items-center justify-center">
             <img
-              src={ANNIVERSARY_CONFIG.heroImage}
+              src="/images/main.jpg"
               alt={ANNIVERSARY_CONFIG.coupleNames}
               className="w-full h-full object-cover"
               onError={(e) => {
-                (e.target as HTMLElement).style.display = 'none';
+                (e.target as HTMLElement).style.display = "none";
               }}
             />
             <div className="absolute inset-0 flex items-center justify-center bg-rose-50/90 -z-10">
@@ -147,20 +188,36 @@ export default function HeroSection() {
         {/* Live Relationship Counter */}
         <div className="grid grid-cols-4 gap-2 w-full max-w-xs p-3.5 rounded-2xl glass border border-white/60 shadow-[0_8px_30px_rgb(225,29,72,0.06)]">
           <div className="flex flex-col items-center">
-            <span className="text-xl font-serif font-bold text-rose-600">{timeLeft.days}</span>
-            <span className="text-[10px] uppercase tracking-wider text-stone-500">Days</span>
+            <span className="text-xl font-serif font-bold text-rose-600">
+              {timeLeft.days}
+            </span>
+            <span className="text-[10px] uppercase tracking-wider text-stone-500">
+              Days
+            </span>
           </div>
           <div className="flex flex-col items-center border-l border-stone-200">
-            <span className="text-xl font-serif font-bold text-stone-800">{timeLeft.hours}</span>
-            <span className="text-[10px] uppercase tracking-wider text-stone-500">Hours</span>
+            <span className="text-xl font-serif font-bold text-stone-800">
+              {timeLeft.hours}
+            </span>
+            <span className="text-[10px] uppercase tracking-wider text-stone-500">
+              Hours
+            </span>
           </div>
           <div className="flex flex-col items-center border-l border-stone-200">
-            <span className="text-xl font-serif font-bold text-stone-800">{timeLeft.minutes}</span>
-            <span className="text-[10px] uppercase tracking-wider text-stone-500">Mins</span>
+            <span className="text-xl font-serif font-bold text-stone-800">
+              {timeLeft.minutes}
+            </span>
+            <span className="text-[10px] uppercase tracking-wider text-stone-500">
+              Mins
+            </span>
           </div>
           <div className="flex flex-col items-center border-l border-stone-200">
-            <span className="text-xl font-serif font-bold text-stone-800">{timeLeft.seconds}</span>
-            <span className="text-[10px] uppercase tracking-wider text-stone-500">Secs</span>
+            <span className="text-xl font-serif font-bold text-stone-800">
+              {timeLeft.seconds}
+            </span>
+            <span className="text-[10px] uppercase tracking-wider text-stone-500">
+              Secs
+            </span>
           </div>
         </div>
 
@@ -192,7 +249,9 @@ export default function HeroSection() {
         transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
         className="flex flex-col items-center pb-6 text-stone-500"
       >
-        <span className="text-xs font-sans tracking-wide mb-1 text-stone-500">Scroll down to walk our road</span>
+        <span className="text-xs font-sans tracking-wide mb-1 text-stone-500">
+          Scroll down to walk our road
+        </span>
         <ChevronDown className="w-5 h-5 text-rose-500 animate-bounce" />
       </motion.div>
     </section>
