@@ -105,46 +105,32 @@ export default function FinaleSection() {
         </div>
       </div>
 
-      {/* Date Night Voucher Card */}
+      {/* Love Quote Reveal */}
       <motion.div
         initial={{ y: 20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true }}
         className="w-full max-w-sm bg-gradient-to-br from-white via-rose-50/50 to-amber-50/50 p-6 rounded-3xl border border-rose-200/80 shadow-[0_15px_40px_rgba(225,29,72,0.12)] flex flex-col items-center mb-8 relative"
       >
-        <div className="inline-flex items-center space-x-1 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-semibold uppercase tracking-wider mb-3">
-          <Gift className="w-3.5 h-3.5 mr-1" />
-          <span>Anniversary Surprise Voucher</span>
-        </div>
-
-        <h4 className="text-xl font-serif italic text-stone-900 mb-2">
-          One Romantic Dinner Date Tonight
-        </h4>
-        <p className="text-xs text-stone-600 font-sans mb-6">
-          Redeemable anytime for your choice of restaurant & endless dessert.
+        <p className="text-2xl font-serif italic text-stone-900 mb-6 text-center leading-relaxed">
+          "Being deeply loved by someone gives you strength, while loving someone deeply gives you courage."
+        </p>
+        <p className="text-xs text-stone-600 font-sans mb-8">
+          – Anonymous
         </p>
 
         <motion.button
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
-          onClick={handleCelebrate}
+          onClick={() => window.alert("I love you to the moon and back! ✨")}
           className={`w-full py-3.5 px-6 rounded-2xl font-medium shadow-lg flex items-center justify-center space-x-2 text-sm transition-all ${
             redeemed
               ? 'bg-emerald-600 text-white shadow-emerald-600/30'
               : 'bg-gradient-to-r from-rose-600 to-rose-700 text-white shadow-rose-600/30'
           }`}
         >
-          {redeemed ? (
-            <>
-              <CheckCircle2 className="w-5 h-5" />
-              <span>Voucher Redeemed! Happy 2 Years!</span>
-            </>
-          ) : (
-            <>
-              <Sparkles className="w-5 h-5 text-amber-200 animate-spin" />
-              <span>Celebrate Us & Redeem</span>
-            </>
-          )}
+          <Heart className="w-5 h-5 text-amber-200 animate-spin" />
+          <span>I Love You</span>
         </motion.button>
       </motion.div>
 
